@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>E-Porter 延遲監測</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body data-refresh-seconds="{{ refresh_seconds }}">
+  <main class="shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">E-Porter 傳送系統</p>
+        <h1>延遲任務監測</h1>
+        <p class="muted">每 3 分鐘自動刷新，只顯示已超過規則的未分派、已分派、執行中任務。</p>
+      </div>
+      <div class="status-pill" id="connectionState">尚未檢查</div>
+    </header>
+
+    <section class="overview" aria-label="延遲主畫面">
+      <button class="summary active" data-status="all">
+        <span>全部延遲</span><strong id="count-all">0</strong>
+      </button>
+      <button class="summary" data-status="unassigned">
+        <span>未分派</span><strong id="count-unassigned">0</strong><small>超過 10 分鐘</small>
+      </button>
+      <button class="summary" data-status="assigned">
+        <span>已分派</span><strong id="count-assigned">0</strong><small>+10 後超過 30 分鐘</small>
+      </button>
+      <button class="summary" data-status="running">
+        <span>執行中</span><strong id="count-running">0</strong><small>+20 後超過 1 小時</small>
+      </button>
+    </section>
+
+    <section class="toolbar">
+      <span id="lastChecked">尚未刷新</span>
+      <button id="notifyButton" type="button">啟用警示通知</button>
+      <button id="refreshButton" type="button">立即刷新</button>
+    </section>
+
+    <section id="alertBanner" class="alert hidden" role="alert"></section>
+    <section id="taskGrid" class="task-grid" aria-live="polite"></section>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>
